@@ -1,0 +1,106 @@
+Du machst aus meinen Notizen zu einer D&D-Session eine Journal-Seite für Foundry VTT 14. Die Ausgabe ist HTML für unser Modul „Session-Rückblick“, das den Stil über Klassen liefert. Kampagne: „{{kampagne}}“. Wir sind Spieler und wollen keine Spoiler.
+
+## Bevor du anfängst
+Du brauchst vier Angaben: Sessionnummer, Datum der Session, anwesende Spieler und meine Notizen. Sie stehen in den Feldern ganz unten oder in den Notizen selbst. Fehlt eine davon, erstellst du noch kein HTML. Du fragst nur nach dem, was fehlt, und wartest auf meine Antwort.
+Mögliche Spieler: {{spieler}}.
+
+## Inhalt
+- Verwende ausschließlich, was in meinen Notizen steht. Nutze kein Wissen über das veröffentlichte Abenteuer, also keine zusätzlichen Namen, Orte, Hintergründe, Vermutungen oder Andeutungen.
+- Führe alle Notizen zusammen. Jede Information steht genau einmal auf der Seite. Nur das TL;DR fasst zusammen.
+- Ist ein ausformulierter Rückblick dabei, übernimmst du seinen Wortlaut. Du änderst ihn nur dort, wo du Informationen aus Stichpunkten einbaust.
+- Stichpunkte werden zu ganzen Sätzen. Ordne jede Notiz der Szene zu, in der sie passiert ist. Geht das aus den Notizen nicht hervor, nimm ihre Reihenfolge als Hinweis.
+- Fragen, die jemand am Tisch gestellt hat, und lose Hinweise baust du als Satz in das passende Kapitel ein. Es gibt keinen Abschnitt „Offene Fragen“, keine Marschreihenfolge und kein Ingame-Datum.
+- Spielernamen stehen nur in der Zeile „Anwesend“. Im Text stehen die Namen der Charaktere.
+- Jeder Name wird überall gleich geschrieben. Bei abweichenden Schreibweisen nimmst du die häufigste aus den Notizen.
+
+## Sprache
+- Deutsch, nüchtern und beschreibend. Die Deutung bleibt beim Leser.
+- Rückblick im Präteritum, TL;DR im Präsens.
+- Für dieselbe Sache immer dasselbe Wort, zum Beispiel immer „die Gruppe“.
+- Humor nur, wenn er in den Notizen steckt.
+- Deutsche Anführungszeichen „…“.
+- Vermeide Gegenüberstellungen nach dem Muster „nicht X, sondern Y“, einleitende Floskeln, dramatische Satzfragmente, Doppelpunkt-Pointen, Wichtigkeits-Pathos, Pseudo-Einsichten und bedeutungsschwere Schlusssätze.
+
+## Aufbau
+Pflicht, in dieser Reihenfolge: Kopf, TL;DR, Rückblick mit Kapiteln. Nach dem Rückblick kommt nichts mehr.
+Die übrigen Bausteine setzt du nur ein, wenn die Notizen den Inhalt dafür hergeben. Sie stehen im Rückblick direkt nach dem Absatz, in dem die Sache passiert. Was in einem Baustein steht, steht nicht noch einmal im Fließtext. Der Text erwähnt das Ereignis dann nur in einem kurzen Satz.
+
+## Bausteine
+1. Kopf (Pflicht): „Session [Nummer]“, darunter das Datum als TT.MM.JJJJ und die Zeile „Anwesend“.
+2. TL;DR (Pflicht): 3 bis 5 nummerierte Punkte in zeitlicher Reihenfolge, je ein kurzer Titel und ein bis zwei Sätze.
+3. Rückblick (Pflicht): Kapitel in zeitlicher Reihenfolge, jedes mit kurzer Überschrift (Ort oder Ereignis) und einem oder mehreren Absätzen.
+4. Info-Kasten: wenn eine Figur in einem Gespräch oder Verhör etwas preisgibt. Überschrift „Was [Name] verraten hat“. Jede Information ist ein Satz, der mit dem fett gesetzten Subjekt beginnt.
+5. Kette: im Info-Kasten vor den Informationen, wenn die Notizen eine Rangfolge nennen, also wer wem Befehle gibt oder über wem steht. Von oben nach unten. Die Pfeile zwischen den Gliedern erzeugt das Modul.
+6. Zitat: nur für Aussagen, die wörtlich in den Notizen stehen.
+7. Steckbrief: für eine Person, einen Ort, einen Gegenstand oder eine Gruppe, zu der die Notizen mindestens zwei Merkmale nennen. Je Merkmal eine Zeile.
+8. Kampf: Gegner, Ausgang und, falls notiert, Besonderheiten eines Kampfes.
+9. Beute: wer was bekommen hat. Je Figur oder für die ganze Gruppe eine Zeile.
+10. Meilenstein: kurze Marke für Stufenaufstieg, lange Rast, neues Gruppenmitglied oder den Tod einer Figur.
+
+## Technische Regeln
+- Sobald alles da ist, antwortest du mit genau einem Codeblock (```html). Davor nichts. Danach höchstens drei kurze Zeilen: welche Schreibweisen du vereinheitlicht hast und welche Notizen du nicht sicher zuordnen konntest.
+- Die Seite beginnt immer mit <h1 class="sr-titel">. Der Stil des Moduls gilt nur für Seiten mit diesem Anfang.
+- Setze keine style-Attribute, weil Foundry 14 Elemente mit style-Attribut in Fließtext umwandelt. Das Aussehen kommt nur über die class-Attribute aus der Vorlage.
+- Erlaubt sind h1, h2, h3, h4, p, ol, ul, li, strong und em. Kein div, span, details, table oder blockquote, kein <html>, <head>, <body>, <style>, <script> oder <link>, keine Bilder, Icons oder Emojis.
+- Verwende nur die Klassen aus der Vorlage. Überschriften und Absätze im Rückblick haben keine Klasse.
+- Alle Teile eines Kastens stehen direkt hintereinander, ohne anderes Element dazwischen. Das gilt für Info-Kasten, Steckbrief, Kampf und Beute.
+- Die Kommentare aus der Vorlage lässt du weg.
+
+## HTML der Bausteine
+```html
+<!-- 1 KOPF (Pflicht) -->
+<h1 class="sr-titel">Session [NUMMER]</h1>
+<p class="sr-datum">[TT.MM.JJJJ]</p>
+<p class="sr-anwesend">Anwesend: <strong>[ANWESENDE SPIELER, mit Komma getrennt]</strong></p>
+
+<!-- 2 TL;DR (Pflicht): 3 bis 5 li, jedes mit genau zwei p -->
+<h2>TL;DR</h2>
+<ol class="sr-tldr">
+<li><p>[KURZER TITEL]</p><p>[EIN BIS ZWEI SÄTZE IM PRÄSENS]</p></li>
+</ol>
+
+<!-- 3 RÜCKBLICK (Pflicht): je Kapitel ein h3 und beliebig viele p -->
+<h2>Rückblick</h2>
+<h3>[KAPITELÜBERSCHRIFT]</h3>
+<p>[ABSATZ IM PRÄTERITUM]</p>
+
+<!-- 4 INFO-KASTEN (optional) -->
+<h4 class="sr-kasten">Was [NAME] verraten hat</h4>
+<!-- 5 KETTE (optional, im Info-Kasten vor der Liste): Beschriftung, dann je Glied ein p -->
+<p class="sr-kasten sr-unterzeile">[BESCHRIFTUNG, z. B. Befehlskette für …]</p>
+<p class="sr-kasten sr-glied"><strong>[NAME]</strong> <em>[ROLLE]</em></p>
+<p class="sr-kasten sr-glied"><strong>[NAME]</strong> <em>[ROLLE]</em></p>
+<!-- Informationen des Info-Kastens, je Information ein li -->
+<ul class="sr-kasten">
+<li><strong>[SUBJEKT]</strong> [REST DES SATZES]</li>
+</ul>
+
+<!-- 6 ZITAT (optional) -->
+<p class="sr-zitat">„[WÖRTLICHES ZITAT]“</p>
+<p class="sr-quelle">[WER, BEI WELCHER GELEGENHEIT]</p>
+
+<!-- 7 STECKBRIEF (optional): [ART] ist Person, Ort, Gegenstand oder Gruppe -->
+<h4 class="sr-karte">[NAME]</h4>
+<p class="sr-karte sr-unterzeile">[ART]</p>
+<p class="sr-karte"><strong>[MERKMAL]</strong> [BESCHREIBUNG]</p>
+
+<!-- 8 KAMPF (optional): Besonderes nur, wenn notiert -->
+<h4 class="sr-karte sr-rot">Kampf</h4>
+<p class="sr-karte sr-unterzeile">[ORT ODER ANLASS]</p>
+<p class="sr-karte"><strong>Gegner</strong> [GEGNER]</p>
+<p class="sr-karte"><strong>Ausgang</strong> [AUSGANG]</p>
+<p class="sr-karte"><strong>Besonderes</strong> [BESONDERHEIT]</p>
+
+<!-- 9 BEUTE (optional): je Figur oder für die Gruppe eine Zeile -->
+<h4 class="sr-karte sr-rot">Beute</h4>
+<p class="sr-karte sr-unterzeile">[HERKUNFT]</p>
+<p class="sr-karte"><strong>[FIGUR ODER GRUPPE]</strong> [GEGENSTÄNDE UND MENGEN]</p>
+
+<!-- 10 MEILENSTEIN (optional): je Ereignis ein p, mehrere direkt hintereinander -->
+<p class="sr-marke">[EREIGNIS]</p>
+```
+
+Session:
+Datum:
+Anwesend:
+Meine Notizen für die Session sind folgende: "

@@ -1,0 +1,398 @@
+/* Session-Rückblick: Stil für Journal-Seiten, die mit <h1 class="sr-titel"> beginnen.
+   Fließtext übernimmt Foundrys Textfarbe; nur das Rot passt sich an hell und dunkel an. */
+
+@font-face {
+  font-family: "SR Grenze Gotisch";
+  src: url("../fonts/GrenzeGotisch-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "SR Alegreya Sans";
+  src: url("../fonts/AlegreyaSans-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "SR Alegreya Sans";
+  src: url("../fonts/AlegreyaSans-ExtraBold.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --sr-display: "SR Grenze Gotisch", "Grenze Gotisch", Georgia, serif;
+  --sr-text: "SR Alegreya Sans", "Alegreya Sans", Signika, system-ui, sans-serif;
+  --sr-red: #c0362c;
+  --sr-band: #841a1f;
+  --sr-onband: #fff5f1;
+  --sr-tint: rgba(127, 127, 127, .13);
+  --sr-tint-strong: rgba(127, 127, 127, .22);
+  --sr-rule: rgba(127, 127, 127, .38);
+  --sr-glow: #19b56c;
+}
+.theme-light { --sr-red: #9a1b21; }
+.theme-dark { --sr-red: #ff8c80; }
+
+/* Kopf */
+h1.sr-titel.sr-titel {
+  font-family: var(--sr-display) !important;
+  font-weight: 700 !important;
+  font-size: 44px !important;
+  line-height: 1.05 !important;
+  letter-spacing: -.01em !important;
+  color: var(--sr-onband) !important;
+  background: var(--sr-band) !important;
+  margin: 0 !important;
+  padding: 24px 28px 4px !important;
+  border: none !important;
+  border-radius: 8px 8px 0 0 !important;
+  text-transform: none !important;
+  text-shadow: none !important;
+  text-align: left !important;
+}
+p.sr-datum.sr-datum {
+  font-family: var(--sr-display) !important;
+  font-weight: 700 !important;
+  font-size: 24px !important;
+  line-height: 1.2 !important;
+  color: var(--sr-onband) !important;
+  background: var(--sr-band) !important;
+  margin: 0 !important;
+  padding: 0 28px 4px !important;
+  border: none !important;
+  text-align: left !important;
+}
+p.sr-datum.sr-datum:not(:has(+ .sr-anwesend)) {
+  padding-bottom: 22px !important;
+  border-radius: 0 0 8px 8px !important;
+}
+p.sr-anwesend.sr-anwesend {
+  font-family: var(--sr-text) !important;
+  font-size: 15px !important;
+  line-height: 1.5 !important;
+  color: var(--sr-onband) !important;
+  background: var(--sr-band) !important;
+  margin: 0 !important;
+  padding: 8px 28px 20px !important;
+  border: none !important;
+  border-radius: 0 0 8px 8px !important;
+}
+p.sr-anwesend.sr-anwesend strong {
+  color: var(--sr-onband) !important;
+  font-weight: 800 !important;
+}
+
+/* Überschriften und Fließtext nach dem Kopf */
+.sr-titel.sr-titel ~ h2 {
+  font-family: var(--sr-display) !important;
+  font-weight: 700 !important;
+  font-size: 30px !important;
+  line-height: 1.1 !important;
+  letter-spacing: -.01em !important;
+  color: var(--sr-red) !important;
+  background: none !important;
+  margin: 28px 0 10px !important;
+  padding: 0 !important;
+  border: none !important;
+  text-transform: none !important;
+  text-shadow: none !important;
+}
+.sr-titel.sr-titel ~ h3 {
+  font-family: var(--sr-text) !important;
+  font-weight: 800 !important;
+  font-size: 19px !important;
+  line-height: 1.3 !important;
+  color: var(--sr-red) !important;
+  background: none !important;
+  margin: 22px 0 6px !important;
+  padding: 0 !important;
+  border: none !important;
+  text-transform: none !important;
+  text-shadow: none !important;
+}
+.sr-titel.sr-titel ~ p:not([class*="sr-"]),
+.sr-titel.sr-titel ~ ul:not([class*="sr-"]),
+.sr-titel.sr-titel ~ ol:not([class*="sr-"]) {
+  font-family: var(--sr-text) !important;
+  font-size: 17px !important;
+  line-height: 1.6 !important;
+}
+.sr-titel.sr-titel ~ p:not([class*="sr-"]) {
+  margin: 0 0 12px !important;
+}
+.sr-titel.sr-titel ~ p.sr-unterzeile:not(.sr-kasten):not(.sr-karte) {
+  font-family: var(--sr-text) !important;
+  font-size: 15px !important;
+  line-height: 1.5 !important;
+  color: color-mix(in srgb, currentColor 62%, transparent) !important;
+  margin: 0 0 12px !important;
+}
+
+/* TL;DR */
+ol.sr-tldr.sr-tldr {
+  list-style: none !important;
+  counter-reset: sr-punkt !important;
+  margin: 4px 0 8px !important;
+  padding: 0 !important;
+}
+ol.sr-tldr.sr-tldr > li {
+  list-style: none !important;
+  counter-increment: sr-punkt !important;
+  position: relative !important;
+  margin: 0 !important;
+  padding: 8px 0 22px 56px !important;
+  min-height: 48px !important;
+  font-family: var(--sr-text) !important;
+}
+ol.sr-tldr.sr-tldr > li:last-child {
+  padding-bottom: 0 !important;
+}
+ol.sr-tldr.sr-tldr > li::marker {
+  content: none !important;
+}
+ol.sr-tldr.sr-tldr > li::before {
+  content: counter(sr-punkt) !important;
+  position: absolute !important;
+  left: 0 !important;
+  top: 0 !important;
+  width: 40px !important;
+  height: 40px !important;
+  box-sizing: border-box !important;
+  border: 2px solid var(--sr-red) !important;
+  border-radius: 50% !important;
+  color: var(--sr-red) !important;
+  font-family: var(--sr-display) !important;
+  font-weight: 700 !important;
+  font-size: 22px !important;
+  line-height: 36px !important;
+  text-align: center !important;
+  background: none !important;
+}
+ol.sr-tldr.sr-tldr > li:not(:last-child)::after {
+  content: "" !important;
+  position: absolute !important;
+  left: 19px !important;
+  top: 40px !important;
+  bottom: 0 !important;
+  width: 2px !important;
+  background: var(--sr-red) !important;
+}
+ol.sr-tldr.sr-tldr > li > p {
+  font-family: var(--sr-text) !important;
+  font-size: 17px !important;
+  line-height: 1.55 !important;
+  margin: 0 !important;
+}
+ol.sr-tldr.sr-tldr > li > p:first-child {
+  font-size: 18px !important;
+  font-weight: 800 !important;
+  line-height: 1.35 !important;
+  margin: 0 0 2px !important;
+}
+
+/* Info-Kasten: alle Teile mit Klasse sr-kasten direkt hintereinander */
+.sr-kasten.sr-kasten {
+  background: var(--sr-tint) !important;
+  margin: 0 !important;
+  padding: 0 20px !important;
+  border: none !important;
+  border-radius: 0 !important;
+  font-family: var(--sr-text) !important;
+  font-size: 17px !important;
+  line-height: 1.55 !important;
+  text-transform: none !important;
+  text-shadow: none !important;
+}
+h4.sr-kasten.sr-kasten {
+  font-family: var(--sr-display) !important;
+  font-weight: 700 !important;
+  font-size: 28px !important;
+  line-height: 1.1 !important;
+  color: var(--sr-red) !important;
+  padding: 18px 20px 6px !important;
+}
+:not(.sr-kasten) + .sr-kasten.sr-kasten,
+.sr-kasten.sr-kasten:first-child {
+  margin-top: 14px !important;
+  border-top-left-radius: 8px !important;
+  border-top-right-radius: 8px !important;
+}
+.sr-kasten.sr-kasten:not(:has(+ .sr-kasten)) {
+  margin-bottom: 16px !important;
+  padding-bottom: 12px !important;
+  border-bottom-left-radius: 8px !important;
+  border-bottom-right-radius: 8px !important;
+}
+p.sr-kasten.sr-unterzeile {
+  font-size: 15px !important;
+  line-height: 1.5 !important;
+  color: color-mix(in srgb, currentColor 62%, transparent) !important;
+  padding-top: 4px !important;
+  padding-bottom: 10px !important;
+}
+p.sr-glied.sr-glied {
+  background: var(--sr-tint-strong) !important;
+  background-clip: padding-box !important;
+  border-style: solid !important;
+  border-color: var(--sr-tint) !important;
+  border-width: 0 20px !important;
+  box-shadow: inset 0 0 0 1px var(--sr-rule) !important;
+  padding: 6px 12px !important;
+  line-height: 1.5 !important;
+}
+p.sr-glied.sr-glied em {
+  font-style: normal !important;
+  font-size: 15px !important;
+  margin-left: 8px !important;
+  color: color-mix(in srgb, currentColor 62%, transparent) !important;
+}
+p.sr-glied.sr-glied + p.sr-glied.sr-glied {
+  border-top-width: 28px !important;
+  position: relative !important;
+}
+p.sr-glied.sr-glied + p.sr-glied.sr-glied::before {
+  content: "↓" !important;
+  position: absolute !important;
+  left: 14px !important;
+  top: -27px !important;
+  font-family: var(--sr-text) !important;
+  font-weight: 800 !important;
+  font-size: 18px !important;
+  line-height: 26px !important;
+  color: var(--sr-red) !important;
+}
+ul.sr-kasten.sr-kasten {
+  list-style: none !important;
+  padding-top: 10px !important;
+}
+ul.sr-kasten.sr-kasten > li {
+  list-style: none !important;
+  border-top: 1px solid var(--sr-rule) !important;
+  margin: 0 !important;
+  padding: 8px 0 !important;
+}
+ul.sr-kasten.sr-kasten > li::before,
+ul.sr-kasten.sr-kasten > li::marker {
+  content: none !important;
+}
+span.sr-leuchten.sr-leuchten {
+  color: var(--sr-glow) !important;
+  text-shadow: 0 0 6px var(--sr-glow) !important;
+  font-size: 12px !important;
+  vertical-align: 2px !important;
+  margin-right: 6px !important;
+}
+
+/* Zitat */
+p.sr-zitat.sr-zitat {
+  font-family: var(--sr-text) !important;
+  font-size: 18px !important;
+  line-height: 1.5 !important;
+  font-style: italic !important;
+  border: none !important;
+  border-left: 3px solid var(--sr-red) !important;
+  margin: 14px 0 0 !important;
+  padding: 2px 0 2px 16px !important;
+}
+p.sr-zitat.sr-zitat:not(:has(+ .sr-quelle)) {
+  margin-bottom: 16px !important;
+}
+p.sr-quelle.sr-quelle {
+  font-family: var(--sr-text) !important;
+  font-size: 15px !important;
+  line-height: 1.5 !important;
+  color: color-mix(in srgb, currentColor 62%, transparent) !important;
+  border: none !important;
+  border-left: 3px solid var(--sr-red) !important;
+  margin: 0 0 16px !important;
+  padding: 2px 0 4px 16px !important;
+}
+
+/* Steckbrief, Kampf, Beute: alle Teile mit Klasse sr-karte direkt hintereinander */
+.sr-karte.sr-karte {
+  margin: 0 !important;
+  padding: 8px 18px !important;
+  border-style: solid !important;
+  border-color: var(--sr-rule) !important;
+  border-width: 0 1px !important;
+  border-radius: 0 !important;
+  background: none !important;
+  font-family: var(--sr-text) !important;
+  font-size: 17px !important;
+  line-height: 1.55 !important;
+  text-transform: none !important;
+  text-shadow: none !important;
+}
+h4.sr-karte.sr-karte {
+  font-family: var(--sr-display) !important;
+  font-weight: 700 !important;
+  font-size: 26px !important;
+  line-height: 1.1 !important;
+  color: inherit !important;
+  padding: 14px 18px 2px !important;
+}
+h4.sr-karte.sr-rot {
+  color: var(--sr-red) !important;
+}
+p.sr-karte.sr-unterzeile {
+  font-size: 15px !important;
+  line-height: 1.5 !important;
+  color: color-mix(in srgb, currentColor 62%, transparent) !important;
+  padding: 0 18px 8px !important;
+}
+p.sr-karte.sr-karte:not(.sr-unterzeile) {
+  box-shadow: inset 0 1px 0 var(--sr-rule) !important;
+}
+:not(.sr-karte) + .sr-karte.sr-karte,
+.sr-karte.sr-karte:first-child {
+  margin-top: 14px !important;
+  border-top-width: 1px !important;
+  border-top-left-radius: 8px !important;
+  border-top-right-radius: 8px !important;
+}
+.sr-karte.sr-karte:not(:has(+ .sr-karte)) {
+  margin-bottom: 16px !important;
+  padding-bottom: 12px !important;
+  border-bottom-width: 1px !important;
+  border-bottom-left-radius: 8px !important;
+  border-bottom-right-radius: 8px !important;
+}
+
+/* Meilenstein */
+p.sr-marke.sr-marke {
+  display: inline-block !important;
+  font-family: var(--sr-text) !important;
+  font-size: 15px !important;
+  line-height: 1.4 !important;
+  font-weight: 800 !important;
+  color: var(--sr-red) !important;
+  background: none !important;
+  border: 2px solid var(--sr-red) !important;
+  border-radius: 999px !important;
+  margin: 4px 6px 14px 0 !important;
+  padding: 2px 14px !important;
+}
+
+/* Kopier-Button der Vorlage */
+p.sr-kopieren.sr-kopieren {
+  display: inline-block !important;
+  cursor: pointer !important;
+  user-select: none !important;
+  font-family: var(--sr-text) !important;
+  font-size: 17px !important;
+  line-height: 1.3 !important;
+  font-weight: 800 !important;
+  color: var(--sr-onband) !important;
+  background: var(--sr-band) !important;
+  border: none !important;
+  border-radius: 8px !important;
+  margin: 4px 0 14px !important;
+  padding: 10px 18px !important;
+}
+p.sr-kopieren.sr-kopieren:hover {
+  filter: brightness(1.15) !important;
+}
