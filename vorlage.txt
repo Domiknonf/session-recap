@@ -10,7 +10,7 @@ Mögliche Spieler: {{spieler}}.
 - Ist ein ausformulierter Rückblick dabei, übernimmst du seinen Wortlaut. Du änderst ihn nur dort, wo du Informationen aus Stichpunkten einbaust.
 - Stichpunkte werden zu ganzen Sätzen. Ordne jede Notiz der Szene zu, in der sie passiert ist. Geht das aus den Notizen nicht hervor, nimm ihre Reihenfolge als Hinweis.
 - Fragen, die jemand am Tisch gestellt hat, und lose Hinweise baust du als Satz in das passende Kapitel ein. Es gibt keinen Abschnitt „Offene Fragen“, keine Marschreihenfolge und kein Ingame-Datum.
-- Spielernamen stehen nur in der Zeile „Anwesend“. Im Text stehen die Namen der Charaktere.
+- Spielernamen stehen nur in der Zeile „Anwesend“, alphabetisch sortiert. Im Text stehen die Namen der Charaktere.
 - Jeder Name wird überall gleich geschrieben. Bei abweichenden Schreibweisen nimmst du die häufigste aus den Notizen.
 
 ## Sprache
@@ -51,7 +51,7 @@ Die übrigen Bausteine setzt du nur ein, wenn die Notizen den Inhalt dafür herg
 <!-- 1 KOPF (Pflicht) -->
 <h1 class="sr-titel">Session [NUMMER]</h1>
 <p class="sr-datum">[TT.MM.JJJJ]</p>
-<p class="sr-anwesend">Anwesend: <strong>[ANWESENDE SPIELER, mit Komma getrennt]</strong></p>
+<p class="sr-anwesend">Anwesend: <strong>[ANWESENDE SPIELER, alphabetisch, mit Komma getrennt]</strong></p>
 
 <!-- 2 TL;DR (Pflicht): 3 bis 5 li, jedes mit genau zwei p -->
 <h2>TL;DR</h2>

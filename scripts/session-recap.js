@@ -14,7 +14,7 @@ async function ladeVorlage() {
 }
 
 function fuelleVorlage(text) {
-  const spieler = game.users.filter(user => !user.isGM).map(user => user.name);
+  const spieler = game.users.filter(user => !user.isGM).map(user => user.name).sort((a, b) => a.localeCompare(b, "de"));
   return text
     .replaceAll("{{kampagne}}", game.world.title)
     .replaceAll("{{spieler}}", spieler.length ? spieler.join(", ") : "keine in Foundry hinterlegt");
