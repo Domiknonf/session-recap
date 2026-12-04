@@ -396,3 +396,8 @@ p.sr-kopieren.sr-kopieren {
 p.sr-kopieren.sr-kopieren:hover {
   filter: brightness(1.15) !important;
 }
+
+/* Foundrys eigenen Seitentitel ausblenden, wenn die Seite mit <h1 class="sr-titel"> beginnt (nur Leseansicht). */
+article.journal-entry-page:has(.sr-titel) .journal-page-header:not(:has(.sr-titel)) {
+  display: none !important;
+}
