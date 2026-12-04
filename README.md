@@ -7,7 +7,7 @@ Foundry-VTT-Modul (V13 und V14) für Session-Rückblicke im Journal. Es bringt d
 Im Setup unter „Modul installieren“ diese Manifest-URL einfügen:
 
 ```
-https://github.com/Domiknonf/session-recap/releases/latest/download/module.json
+https://raw.githubusercontent.com/Domiknonf/session-recap/main/module.json
 ```
 
 Danach das Modul in der Welt aktivieren.
